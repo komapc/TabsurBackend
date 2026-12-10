@@ -44,7 +44,7 @@ router.get('/getData', async (req, res) => {
 // this is our update method
 // this method overwrites existing data in our database
 router.post('/updateData', async (req, res) => {
-  const { id, update } = req.body;
+  const { id, update } = req.body ?? {}; // Express 5 leaves req.body undefined when no body was parsed
   try {
     await Data.findByIdAndUpdate(id, update);
     return res.json({ success: true });
@@ -56,7 +56,7 @@ router.post('/updateData', async (req, res) => {
 // this is our delete method
 // this method removes existing data in our database
 router.delete('/deleteData', async (req, res) => {
-  const { id } = req.body;
+  const { id } = req.body ?? {};
   try {
     await Data.findByIdAndDelete(id);
     return res.json({ success: true });
@@ -68,7 +68,7 @@ router.delete('/deleteData', async (req, res) => {
 // this is our create method
 // this method adds new data in our database
 router.post('/putData', async (req, res) => {
-  const { id, message } = req.body;
+  const { id, message } = req.body ?? {};
 
   if ((!id && id !== 0) || !message) {
     return res.json({
